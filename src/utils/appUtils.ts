@@ -1,6 +1,8 @@
+import camelcaseKeys from "camelcase-keys";
 import type { ClassValue } from "clsx";
 import { clsx } from "clsx";
 import md5 from "md5";
+import snakecaseKeys from "snakecase-keys";
 import { twMerge } from "tailwind-merge";
 import { UserType } from "@/types/auth";
 
@@ -50,4 +52,38 @@ export function cn(...inputs: ClassValue[]) {
  */
 export function hashMD5(input: string): string {
   return md5(input);
+}
+
+/**
+ * Convert object keys to snake_case
+ */
+export function toSnakeCase<T extends Record<string, unknown>>(obj: T): T {
+  if (obj instanceof FormData) {
+    return obj;
+  }
+
+  if (obj === null || typeof obj !== "object") {
+    return obj;
+  }
+
+  if (Array.isArray(obj)) {
+    return obj.map(toSnakeCase) as unknown as T;
+  }
+
+  return snakecaseKeys(obj, { deep: true }) as T;
+}
+
+/**
+ * Convert object keys to camelCase
+ */
+export function toCamelCase<T extends Record<string, unknown>>(obj: T): T {
+  if (obj === null || typeof obj !== "object") {
+    return obj;
+  }
+
+  if (Array.isArray(obj)) {
+    return obj.map(toCamelCase) as unknown as T;
+  }
+
+  return camelcaseKeys(obj, { deep: true }) as T;
 }
