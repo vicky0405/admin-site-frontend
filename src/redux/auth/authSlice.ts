@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import authService from "@/services/api/auth";
 import StorageHelper from "@/utils/storageHelper";
-import type { AuthInfo, LoginRequest, LoginResponse } from "@/types/auth";
+import type { AuthInfo, LoginRequest, RegisterRequest } from "@/types/auth";
 
 interface AuthState {
   user: AuthInfo | null;
@@ -67,6 +67,25 @@ export const getCurrentUser = createAsyncThunk(
         error.response?.data?.message ||
           error.message ||
           "Failed to get user info",
+      );
+    }
+  },
+);
+
+export const registerUser = createAsyncThunk(
+  "auth/register",
+  async (registerData: RegisterRequest, { rejectWithValue }) => {
+    try {
+      const response = await authService.register(registerData);
+
+      if (response.status === "SUCCESS") {
+        return response.data;
+      } else {
+        return rejectWithValue(response.message || "Registration failed");
+      }
+    } catch (error: any) {
+      return rejectWithValue(
+        error.response?.data?.message || error.message || "Registration failed",
       );
     }
   },
@@ -147,6 +166,20 @@ const authSlice = createSlice({
         state.isLoading = false;
         state.user = null;
         state.isAuthenticated = false;
+        state.error = action.payload as string;
+      })
+
+      // Register cases
+      .addCase(registerUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(registerUser.fulfilled, (state) => {
+        state.isLoading = false;
+        state.error = null;
+      })
+      .addCase(registerUser.rejected, (state, action) => {
+        state.isLoading = false;
         state.error = action.payload as string;
       });
   },

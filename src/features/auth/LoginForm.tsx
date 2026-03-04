@@ -71,7 +71,7 @@ export default function LoginForm({
             disabled={isLoading}
             prefix={<MailIcon />}
             {...field}
-            placeholder="Enter your email"
+            placeholder="Nhập email của bạn"
           />
         )}
       </FormItem>
@@ -85,7 +85,7 @@ export default function LoginForm({
             inputType="password"
             prefix={<LockIcon />}
             {...field}
-            placeholder="Enter your password"
+            placeholder="Nhập mật khẩu của bạn"
           />
         )}
       </FormItem>
@@ -102,7 +102,7 @@ export default function LoginForm({
               }
               className="text-gray-600 text-sm"
             >
-              Keep me signed in
+              Ghi nhớ đăng nhập
             </AppCheckbox>
           )}
         </FormItem>
@@ -110,7 +110,7 @@ export default function LoginForm({
           href={`/${consolePath}/forgot-password`}
           className="!text-blue-500 hover:!text-blue-600"
         >
-          Forgot password?
+          Quên mật khẩu?
         </Link>
       </div>
 
@@ -121,7 +121,7 @@ export default function LoginForm({
         loading={isLoading}
         className="w-full mt-4"
       >
-        Login
+        Đăng nhập
       </AppButton>
     </FormWrapper>
   );

@@ -1,43 +1,36 @@
 "use client";
 
-import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { message } from "antd";
 import AppTypography from "@/components/Typography";
 import LoginForm from "@/features/auth/LoginForm";
-import {
-  type LoginFormSchema,
-  type LoginRequest,
-  UserType,
-} from "@/types/auth";
-import { hashMD5 } from "@/utils/appUtils";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { loginUser } from "@/redux/auth/authSlice";
+import { selectAuthLoading } from "@/redux/auth/authSelectors";
+import { type LoginFormSchema, UserType } from "@/types/auth";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useAppDispatch();
+  const isLoading = useAppSelector(selectAuthLoading);
 
   const handleSubmit = async (values: LoginFormSchema) => {
-    setIsLoading(true);
+    const result = await dispatch(
+      loginUser({
+        email: values.email.trim(),
+        password: values.password.trim(),
+      }),
+    );
 
-    try {
-      // Simulate login API call
-      const request: LoginRequest = {
-        authId: values.email.trim(),
-        password: hashMD5(values.password.trim()),
-        keepLogin: values.keepLogin,
-        type: UserType.ADMIN,
-      };
-
-      console.log("Login request:", request);
-
-      // Simulate successful login
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      // Redirect to dashboard
+    if (loginUser.fulfilled.match(result)) {
+      message.success("Đăng nhập thành công!");
       router.push("/dashboard");
-    } catch (error) {
-      console.error("Login error:", error);
-    } finally {
-      setIsLoading(false);
+    } else {
+      const errorMsg =
+        typeof result.payload === "string"
+          ? result.payload
+          : "Đăng nhập thất bại. Vui lòng thử lại.";
+      message.error(errorMsg);
     }
   };
 
@@ -53,10 +46,10 @@ export default function LoginPage() {
             Blue Blue
           </AppTypography>
           <AppTypography type="title" level={3} className="text-gray-900 mb-8">
-            Welcome Back
+            Chào mừng trở lại
           </AppTypography>
           <AppTypography type="text" className="text-gray-600">
-            Please sign in to your account
+            Vui lòng đăng nhập vào tài khoản của bạn
           </AppTypography>
         </div>
 
@@ -69,9 +62,9 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center">
             <AppTypography type="text" className="text-gray-600">
-              Don&apos;t have an account?{" "}
+              Chưa có tài khoản?{" "}
               <a href="/signup" className="text-blue-500 hover:text-blue-600">
-                Sign up
+                Đăng ký
               </a>
             </AppTypography>
           </div>

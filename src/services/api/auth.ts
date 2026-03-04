@@ -1,8 +1,14 @@
 import httpRequest, { type ApiResponse } from "@/services/httpRequest";
-import type { LoginRequest, LoginResponse, AuthInfo } from "@/types/auth";
+import type {
+  LoginRequest,
+  LoginResponse,
+  AuthInfo,
+  RegisterRequest,
+  RegisterResponse,
+} from "@/types/auth";
 
 class AuthService {
-  private prefix = "/api/auth/v1"; // Updated to correct API version
+  private prefix = "/auth/v1"; // Updated to correct API version
 
   async login(data: LoginRequest): Promise<ApiResponse<LoginResponse>> {
     try {
@@ -56,6 +62,21 @@ class AuthService {
       return response.data;
     } catch (error) {
       console.error("Get current user error:", error);
+      throw error;
+    }
+  }
+
+  async register(
+    data: RegisterRequest,
+  ): Promise<ApiResponse<RegisterResponse>> {
+    try {
+      const response = await httpRequest.post<RegisterResponse>(
+        `/auth/v1/register-user`,
+        data as unknown as Record<string, unknown>,
+      );
+      return response.data;
+    } catch (error) {
+      console.error("Register error:", error);
       throw error;
     }
   }

@@ -4,6 +4,7 @@ import type {
   changePasswordSchema,
   forgotPasswordSchema,
   loginSchema,
+  registerSchema,
   resetPasswordSchema,
 } from "@/utils/validator";
 import type { Status } from "./pagination";
@@ -11,6 +12,7 @@ import type { Status } from "./pagination";
 export type LoginFormSchema = z.infer<typeof loginSchema>;
 export type ForgotPasswordFormSchema = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordFormSchema = z.infer<typeof resetPasswordSchema>;
+export type RegisterFormSchema = z.infer<typeof registerSchema>;
 
 export type ChangePasswordFormSchema = z.infer<typeof changePasswordSchema>;
 export type ChangeEmailFormSchema = z.infer<typeof changeEmailSchema>;
@@ -26,10 +28,8 @@ export interface AuthInfo {
 }
 
 export type LoginRequest = {
-  authId: string;
+  email: string;
   password: string;
-  keepLogin?: boolean;
-  type: UserType;
 };
 
 export interface LoginResponse {
@@ -103,4 +103,41 @@ export enum UserType {
 export enum PermissionType {
   FULL_ACCESS = "FULL_ACCESS",
   READ_ONLY = "READ_ONLY",
+}
+
+export interface RegisterRequest {
+  fullName: string;
+  email: string;
+  password: string;
+  identityNumber: string;
+  gender: string;
+  phoneNumber: string;
+  city: string;
+  permanentAddress: string;
+  contactAddress: string;
+  ethnic: string;
+  religion: string;
+  nationality: string;
+  dateOfBirth: string;
+}
+
+export interface RegisterResponse {
+  id: string;
+  email: string;
+  gender: string;
+  identityNumber: string;
+  phoneNumber: string;
+  fullName: string;
+  enable: boolean;
+  city: string;
+  permanentAddress: string;
+  contactAddress: string;
+  ethnic: string;
+  religion: string;
+  nationality: string;
+  dateOfBirth: string;
+  role: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
 }
